@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Surat Cinta Untuk Binti Kholisnatul Ula</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Algerian', serif;
+        color: #fff;
+        background: linear-gradient(120deg, #ff4fa8, #ff7cc8, #ff9edf);
+        background-size: 400% 400%;
+        animation: bgMove 12s ease infinite;
+    }
+    @keyframes bgMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .container {
+        max-width: 800px;
+        margin: auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 20px;
+        margin-top: 60px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+    .letter {
+        font-size: 20px;
+        line-height: 1.8;
+        margin-top: 20px;
+        white-space: pre-line;
+    }
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0; }
+        20% { opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+    .typing {
+        border-right: 2px solid #fff;
+        white-space: pre-line;
+        overflow: hidden;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Surat Cinta Untuk Binti Kholisnatul Ula</h1>
+    <div class="letter typing">
+        Binti tersayang,
+
+        Ada banyak hal yang ingin aku katakan kepadamu,
+        namun tidak semuanya mampu terucap lewat kata.
+        Karena itu, biarkan surat ini menjadi jembatan kecil
+        yang menghubungkan hatiku dengan hatimu.
+
+        Binti... sejak kamu hadir dalam hidupku,
+        hari-hariku berubah menjadi lebih indah.
+        Senyummu adalah cahaya paling lembut,
+        suaramu adalah ketenangan paling indah.
+
+        Aku mencintaimu bukan hanya karena siapa dirimu,
+        tetapi juga karena bagaimana dirimu membuatku merasa.
+        Denganmu, aku belajar tentang rindu,
+        tentang kesabaran,
+        dan tentang betapa berharganya sebuah kehadiran.
+
+        Jika pernah ada kata-kata atau sikapku
+        yang membuatmu marah atau terluka,
+        aku memohon maaf dari lubuk hatiku.
+        Aku tidak ingin menjadi alasan kamu bersedih.
+
+        Yang aku inginkan hanyalah satu:
+        menjadi seseorang yang bisa kamu banggakan,
+        seseorang yang selalu ada untukmu,
+        seseorang yang membuatmu merasa dicintai sepenuhnya.
+
+        Binti...
+        kamu adalah bagian terindah dalam hidupku.
+        Dan aku berharap, aku juga bisa menjadi tempat nyamanmu.
+
+        Dengan sepenuh hati,
+        Aku.
+    </div>
+</div>
+
+<script>
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const element = document.querySelector('.letter');
+    const text = element.textContent;
+    const typeSound = new Audio("https://www.fesliyanstudios.com/play-mp3/4382");
+    element.textContent = "";
+    let index = 0;
+    let speed = 45;
+
+    function typeWithSound() {
+        if (index < text.length) {
+            element.textContent += text.charAt(index);
+            typeSound.currentTime = 0;
+            typeSound.play();
+            index++;
+            setTimeout(typeWithSound, speed);
+        } else {
+            element.style.borderRight = "none";
+        }
+    }
+    typeWithSound();
+});
+</script>
+
+</body>
+</html>
